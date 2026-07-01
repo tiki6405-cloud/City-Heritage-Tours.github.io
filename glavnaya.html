@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Heritage Tours</title>
+    <link rel="stylesheet" href="glavnaya.css">
+    <script src="scrirt.js"></script>
+</head>
+<body>
+    <header>
+        <img src="логитип.png" class="logo">
+        <nav>
+            <ul>
+                <li><a href="glavnaya.html">Главная</a></li>
+                <li><a href="about.html">Экскурсоводы</a></li>
+                <li><a href="excursions.html">Экскурсии</a></li>
+                <li><a href="otzivi.html">Отзывы</a></li>
+            </ul>
+        </nav>
+    </header>
+   
+    <div class="carousel-3d">
+        <figure>
+            <div><a href="#any"><img src="караван.png" alt="Караван-сарай"/></a></div>
+            <div><a href="#any"><img src="башня.png" alt="Водонапорная башня"/></a></div>
+            <div><a href="#any"><img src="филармония.png" alt="Оренбургская областная филармония"/></a></div>
+            <div><a href="#any"><img src="мост.png" alt="Пешеходный мост Европа — Азия"/></a></div>
+            <div><a href="#any"><img src="история.png" alt="Музей истории Оренбурга"/></a></div>
+            <div><a href="#any"><img src="деревня.png" alt="Национальная деревня"/></a></div>
+        </figure>
+        <nav>
+            <button class="nav prev">Назад</button>
+            <button class="nav next">Вперед</button>
+        </nav>
+         <div class="carousel-3d" data-gap="40"></div>
+    </div>
+   
+
+
+    <script>
+   window.addEventListener("load", () => {
+    var carousels = document.querySelectorAll(".carousel-3d");
+    for (var i = 0; i < carousels.length; i++) {
+        carousel(carousels[i]);
+    }
+});
+function carousel(root) {
+    var figure = root.querySelector("figure"),
+    nav = root.querySelector("nav"),
+    images = figure.children,
+    n = images.length,
+    gap = root.dataset.gap || 0,
+    bfc = "bfc" in root.dataset,
+    theta = 2 * Math.PI / n,
+    currImage = 0;
+    setupCarousel(n, parseFloat(getComputedStyle(images[0]).width));
+    window.addEventListener("resize", () => {
+        setupCarousel(n, parseFloat(getComputedStyle(images[0]).width));
+    });
+    setupNavigation();
+    function setupCarousel(n, s) {
+        var apothem = s / (2 * Math.tan(Math.PI / n));
+        figure.style.transformOrigin = `50% 50% ${-apothem}px`;
+        for (var i = 0; i < n; i++) images[i].style.padding = `0 ${gap}px`;
+        for (i = 0; i < n; i++) {
+            images[i].style.transformOrigin = `50% 50% ${-apothem}px`;
+            images[i].style.transform = `rotateY(${i * theta}rad)`;
+        }
+        if (bfc)
+        for (i = 0; i < n; i++) images[i].style.backfaceVisibility = "hidden";
+        rotateCarousel(currImage);
+    }
+    function setupNavigation() {
+        nav.addEventListener("click", onClick, true);
+        function onClick(e) {
+            e.stopPropagation();
+            var t = e.target;
+            if (t.tagName.toUpperCase() != "BUTTON") return;
+            if (t.classList.contains("next")) {
+                currImage++;
+                } else {
+                currImage--;
+            }
+            rotateCarousel(currImage);
+        }
+    }
+    function rotateCarousel(imageIndex) {
+        figure.style.transform = `rotateY(${imageIndex * -theta}rad)`;
+    }
+    var xClick;
+    var mouseDown;
+    
+    figure.onmousedown = (event) => {
+        xClick = event.pageX;
+        mouseDown = true;
+    };
+    figure.onmouseup = (event) => {
+        mouseDown = false;
+    };    
+    figure.onmousemove = (event) => {
+        if (mouseDown) {
+            var xMove = event.pageX;
+            if (Math.floor(xClick - xMove) > 5) {
+                currImage++;
+                rotateCarousel(currImage);
+                mouseDown = false;
+            }
+            else if (Math.floor(xClick - xMove) < -5) {
+                currImage--;
+                rotateCarousel(currImage);
+                mouseDown = false;
+            }
+        }
+    };
+      
+    figure.ontouchstart = (event) => {
+        xClick = event.changedTouches[0].pageX;
+        mouseDown = true;
+    };
+    figure.ontouchend = (event) => {
+        mouseDown = false;
+    };    
+    figure.ontouchmove = (event) => {
+        if (mouseDown) {
+            var xMove = event.changedTouches[0].pageX;
+            if (Math.floor(xClick - xMove) > 5) {
+                currImage++;
+                rotateCarousel(currImage);
+                mouseDown = false;
+            }
+            else if (Math.floor(xClick - xMove) < -5) {
+                currImage--;
+                rotateCarousel(currImage);
+                mouseDown = false;
+            }
+        }
+    };
+}
+    </script>
+ 
+</script>
+<footer>
+    <p>
+        <a href="#" onclick="openMap()">г. Оренбург, переулок Свободина, 4</a> | 
+        <a href="cityheritagetours@gmail.com">cityheritagetours@gmail.com</a> | 
+        <a href="tel: +7 (495) 765-43-21">Контакты:  +7 (495) 765-43-21</a>
+    </p>
+    <div class="social-media">
+        &copy; 2024 City Heritage Tours
+    </div>
+</footer>
+
+<script>
+function openMap() {
+    window.open('https://maps.app.goo.gl/Ns15ayikNsjKwsjJ9', '_blank');
+}
+</script>
+
+    
+  
+
+
+</body>
+</html>

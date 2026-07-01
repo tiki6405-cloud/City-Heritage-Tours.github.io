@@ -1,0 +1,137 @@
+body {
+    background-color: #988686;
+    background-repeat: no-repeat;
+    background-size: auto;
+    background-position: auto;
+    font-family: 'Jockey One', sans-serif;
+}
+
+.logo {
+    font-family: 'Jockey One', sans-serif;
+    width: auto;
+    height: 50px;
+    position: absolute; 
+}
+
+header {
+    background: #5C4E4E;
+    padding: 1px 0;
+    width: 100%;
+    
+    word-spacing: 10px;
+}
+
+nav ul {
+    list-style-type: none;
+    padding-left: 50%;
+}
+
+nav ul li {
+    display: inline; 
+    margin-right: 40px;
+}
+
+nav a {
+    color: rgb(255, 255, 255); 
+    text-decoration: none; 
+}
+
+nav img {
+    width: 15px; 
+    height: auto; 
+}
+
+.social-media {
+    color: #ffffff;
+}
+
+footer {
+    background: #5C4E4E;
+    text-align: center;
+    font-size: 18px; 
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+}
+a {
+    color: #ffffff;
+    text-decoration:none;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 15px;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+.review-card {
+    border: 1px solid #000000;
+    background: #fffdfd;
+    padding: 20px;
+    margin-bottom: 20px;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.user-name {
+    font-weight: bold;
+    margin-right: 10px;
+}
+.rating {
+    display: flex;
+    align-items: center;
+}
+.star {
+    color: gold;
+    font-size: 18px;
+    margin-right: 5px;
+}
+.review-text {
+    margin-bottom: 3px;
+}
+.add-review {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+.add-review button {
+    padding: 10px 20px;
+    background-color: #D77273;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Добавить отступы между элементами */
+}
+
+.review-form label {
+    margin-bottom: 1px; /* Отступ между меткой и полем ввода */
+}
+

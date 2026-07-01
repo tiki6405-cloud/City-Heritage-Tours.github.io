@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Heritage Tours</title>
+    <link rel="stylesheet" href="excursions.css">
+    <script src="scrirt.js"></script>
+</head>
+<body>
+    <header>
+        <img src="логитип.png" class="logo">
+        <nav>
+            <ul>
+                <li><a href="glavnaya.html">Главная</a></li>
+                <li><a href="about.html">Экскурсоводы</a></li>
+                <li><a href="excursions.html">Экскурсии</a></li>
+                <li><a href="otzivi.html">Отзывы</a></li>
+            </ul>
+        </nav>
+    </header>
+   
+     <div class="product-card" onclick="showModal('modal1')">
+        <img src="национал.png" alt="Изображение товара" class="product-image">
+        <h2 class="product-title">Национальная деревня</h2>
+        <p class="product-description">«Национальная деревня» — историко-культурный туристический центр в Оренбурге, который знакомит посетителей с традициями, 
+            особенностями быта, национальной кухней и костюмами более 120 народностей, проживающих в Оренбургском крае.</p>
+        <p class="product-price">Стоимость: 5000 руб.</p>
+    </div>
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal1')">&times;</span>
+            <div class="container">
+                <div class="form-section">
+                    <h2>Записаться на экскурсию</h2>
+                    <input type="text" id="name1" placeholder="ФИО" required>
+                    <input type="email" id="email1" placeholder="Email" required>
+                    <input type="tel" id="phone1" placeholder="Телефон" required>
+                    <select id="tour1" required>
+                        <option value="" disabled selected>Выберите экскурсию</option>
+                        <option value="Национальная деревня">Национальная деревня</option>
+                        <option value="Филармония">Филармония</option>
+                        <option value="Водонапорная башня">Водонапорная башня</option>
+                        <option value="Караван-сарай">Караван-сарай</option>
+                        <option value="Пешеходный мост Европа — Азия">Пешеходный мост Европа — Азия</option>
+                        <option value="Музей истории Оренбурга">Музей истории Оренбурга</option>
+                    </select>
+                    <input type="date" id="date1" required>
+                    <input type="time" id="time1" required>
+                    <button type="submit" onclick="submitForm('modal1')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="showModal('modal2')">
+        <img src="филармония.png" alt="Изображение товара" class="product-image">
+        <h2 class="product-title">Филармония</h2>
+        <p class="product-description">Филармония – это театр музыки, для исполнения произведений в котором приглашают известных культурных деятелей мира: виолончелистов, скрипачей, дирижёров, пианистов и солистов. 
+            В выступлениях очень часто принимают участие лауреаты государственных и международных конкурсов и начинающие музыканты.</p>
+        <p class="product-price">Стоимость: 4000 руб.</p>
+    </div>
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal2')">&times;</span>
+            <div class="container">
+                <div class="form-section">
+                    <h2>Записаться на экскурсию</h2>
+                    <input type="text" id="name2" placeholder="ФИО" required>
+                    <input type="email" id="email2" placeholder="Email" required>
+                    <input type="tel" id="phone2" placeholder="Телефон" required>
+                    <select id="tour2" required>
+                        <option value="" disabled selected>Выберите экскурсию</option>
+                        <option value="Национальная деревня">Национальная деревня</option>
+                        <option value="Филармония">Филармония</option>
+                        <option value="Водонапорная башня">Водонапорная башня</option>
+                        <option value="Караван-сарай">Караван-сарай</option>
+                        <option value="Пешеходный мост Европа — Азия">Пешеходный мост Европа — Азия</option>
+                        <option value="Музей истории Оренбурга">Музей истории Оренбурга</option>
+                    </select>
+                    <input type="date" id="date2" required>
+                    <input type="time" id="time2" required>
+                    <button type="submit" onclick="submitForm('modal2')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="showModal('modal3')">
+        <img src="водбашня.png" alt="Изображение товара" class="product-image">
+        <h2 class="product-title">Водонапорная башня</h2>
+        <p class="product-description">Памятник градостроительства и архитектуры регионального значения, находится на стыке проспекта Победы, улиц Маршала Жукова и Рыбаковской.
+        Башня построена в 1929 году по проекту архитектора Ивана Рянгина. Высота — 28 метров. Фасады украшены романскими и готическими архитектурными формами, напоминающими крепостные сооружения Средневековья. 
+        </p>
+        <p class="product-price">Стоимость: 2000 руб.</p>
+    </div>
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal3')">&times;</span>
+            <div class="container">
+                <div class="form-section">
+                    <h2>Записаться на экскурсию</h2>
+                    <input type="text" id="name3" placeholder="ФИО" required>
+                    <input type="email" id="email3" placeholder="Email" required>
+                    <input type="tel" id="phone3" placeholder="Телефон" required>
+                    <select id="tour3" required>
+                        <option value="" disabled selected>Выберите экскурсию</option>
+                        <option value="Национальная деревня">Национальная деревня</option>
+                        <option value="Филармония">Филармония</option>
+                        <option value="Водонапорная башня">Водонапорная башня</option>
+                        <option value="Караван-сарай">Караван-сарай</option>
+                        <option value="Пешеходный мост Европа — Азия">Пешеходный мост Европа — Азия</option>
+                        <option value="Музей истории Оренбурга">Музей истории Оренбурга</option>
+                    </select>
+                    <input type="date" id="date3" required>
+                    <input type="time" id="time3" required>
+                    <button type="submit" onclick="submitForm('modal3')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="showModal('modal4')">
+        <img src="караван.png" alt="Изображение товара" class="product-image">
+        <h2 class="product-title">Караван-сарай</h2>
+        <p class="product-description">Оренбургский Караван-сарай — историко-архитектурный комплекс в Оренбурге. Был построен в 1837–1846 годах на добровольные пожертвования для размещения канцелярии командующего 
+            Башкиро-мещерякским войском, гостиницы для башкир и мишар, приезжавших в Оренбург «по своей надобности и по делам службы», мастерской и школы для башкир.</p>
+        <p class="product-price">Стоимость: 2500 руб.</p>
+    </div>
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal4')">&times;</span>
+            <div class="container">
+                <div class="form-section">
+                    <h2>Записаться на экскурсию</h2>
+                    <input type="text" id="name4" placeholder="ФИО" required>
+                    <input type="email" id="email4" placeholder="Email" required>
+                    <input type="tel" id="phone4" placeholder="Телефон" required>
+                    <select id="tour4" required>
+                        <option value="" disabled selected>Выберите экскурсию</option>
+                        <option value="Национальная деревня">Национальная деревня</option>
+                        <option value="Филармония">Филармония</option>
+                        <option value="Водонапорная башня">Водонапорная башня</option>
+                        <option value="Караван-сарай">Караван-сарай</option>
+                        <option value="Пешеходный мост Европа — Азия">Пешеходный мост Европа — Азия</option>
+                        <option value="Музей истории Оренбурга">Музей истории Оренбурга</option>
+                    </select>
+                    <input type="date" id="date4" required>
+                    <input type="time" id="time4" required>
+                    <button type="submit" onclick="submitForm('modal4')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="showModal('modal5')">
+        <img src="мост.png" alt="Изображение товара" class="product-image">
+        <h2 class="product-title">Пешеходный мост Европа — Азия</h2>
+        <p class="product-description">Пешеходный мост Европа-Азия - мост в Оренбурге через реку Урал. Является символом города, делит его на 2 части. Построен в 1982 году. Длина моста 220 метров, вес - 900 тонн.
+            На середине моста установлена стела "Европа-Азия". С азиатской стороны моста расположена Зауральная роща, с европейской - набережная Оренбурга, памятник Чкалову, детская железная дорога. С моста есть лестничный спуск к воде.</p>
+        <p class="product-price">Стоимость: 2500 руб.</p>
+    </div>
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal5')">&times;</span>
+            <div class="container">
+                <div class="form-section">
+                    <h2>Записаться на экскурсию</h2>
+                    <input type="text" id="name5" placeholder="ФИО" required>
+                    <input type="email" id="email5" placeholder="Email" required>
+                    <input type="tel" id="phone5" placeholder="Телефон" required>
+                    <select id="tour5" required>
+                        <option value="" disabled selected>Выберите экскурсию</option>
+                        <option value="Национальная деревня">Национальная деревня</option>
+                        <option value="Филармония">Филармония</option>
+                        <option value="Водонапорная башня">Водонапорная башня</option>
+                        <option value="Караван-сарай">Караван-сарай</option>
+                        <option value="Пешеходный мост Европа — Азия">Пешеходный мост Европа — Азия</option>
+                        <option value="Музей истории Оренбурга">Музей истории Оренбурга</option>
+                    </select>
+                    <input type="date" id="date5" required>
+                    <input type="time" id="time5" required>
+                    <button type="submit" onclick="submitForm('modal5')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card" onclick="showModal('modal6')">
+        <img src="история.png" alt="Изображение товара" class="product-image">
+        <h2 class="product-title">Музей истории Оренбурга</h2>
+        <p class="product-description">Музей основан в 1983 году к 240-летию города Оренбурга. Здание музея построено в 1856 году, по проекту архитектора Скалочкина, в стиле поздней готики, внешне напоминает средневековый замок.
+            За 2000 год в залах Музея экспонировалось 1885 предметов. Проводится паспортизация и научное описание предметов. Музей ведет огромную поисковую, культурно-просветительскую, научно-изыскательскую работу.</p>
+        <p class="product-price">Стоимость: 3000 руб.</p>
+    </div>
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal6')">&times;</span>
+            <div class="container">
+                <div class="form-section">
+                    <h2>Записаться на экскурсию</h2>
+                    <input type="text" id="name6" placeholder="ФИО" required>
+                    <input type="email" id="email6" placeholder="Email" required>
+                    <input type="tel" id="phone6" placeholder="Телефон" required>
+                    <select id="tour6" required>
+                        <option value="" disabled selected>Выберите экскурсию</option>
+                        <option value="Национальная деревня">Национальная деревня</option>
+                        <option value="Филармония">Филармония</option>
+                        <option value="Водонапорная башня">Водонапорная башня</option>
+                        <option value="Караван-сарай">Караван-сарай</option>
+                        <option value="Пешеходный мост Европа — Азия">Пешеходный мост Европа — Азия</option>
+                        <option value="Музей истории Оренбурга">Музей истории Оренбурга</option>
+                    </select>
+                    <input type="date" id="date6" required>
+                    <input type="time" id="time6" required>
+                    <button type="submit" onclick="submitForm('modal6')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        function submitForm(modalId) {
+            const name = document.getElementById(`name${modalId.charAt(modalId.length - 1)}`).value;
+            const email = document.getElementById(`email${modalId.charAt(modalId.length - 1)}`).value;
+            const phone = document.getElementById(`phone${modalId.charAt(modalId.length - 1)}`).value;
+            const tour = document.getElementById(`tour${modalId.charAt(modalId.length - 1)}`).value;
+            const date = document.getElementById(`date${modalId.charAt(modalId.length - 1)}`).value;
+            const time = document.getElementById(`time${modalId.charAt(modalId.length - 1)}`).value;
+
+            if (name && email && phone && tour && date && time) {
+                alert(`Вы записаны на экскурсию: ${tour}\nДата: ${date}\nВремя: ${time}`);
+                closeModal(modalId);
+                document.getElementById(`name${modalId.charAt(modalId.length - 1)}`).value = '';
+                document.getElementById(`email${modalId.charAt(modalId.length - 1)}`).value = '';
+                document.getElementById(`phone${modalId.charAt(modalId.length - 1)}`).value = '';
+                document.getElementById(`tour${modalId.charAt(modalId.length - 1)}`).value = '';
+                document.getElementById(`date${modalId.charAt(modalId.length - 1)}`).value = '';
+                document.getElementById(`time${modalId.charAt(modalId.length - 1)}`).value = '';
+            } else {
+                alert('Пожалуйста, заполните все поля.');
+            }
+        }
+        window.onclick = function(event) {
+            for (let i = 1; i <= 6; i++) {
+                if (event.target == document.getElementById(`modal${i}`)) {
+                    closeModal(`modal${i}`);
+                }
+            }
+        }
+    </script>
+
+    
+    <footer>
+        <p>
+            <a href="#" onclick="openMap()">г. Оренбург, переулок Свободина, 4</a> | 
+            <a href="cityheritagetours@gmail.com">cityheritagetours@gmail.com</a> | 
+            <a href="tel: +7 (495) 765-43-21">Контакты:  +7 (495) 765-43-21</a>
+        </p>
+        <div class="social-media">
+            &copy; 2024 City Heritage Tours
+        </div>
+    </footer>
+    
+    <script>
+    function openMap() {
+        window.open('https://maps.app.goo.gl/Ns15ayikNsjKwsjJ9', '_blank');
+    }
+    </script>
+    
+  
+
+
+</body>
+</html>

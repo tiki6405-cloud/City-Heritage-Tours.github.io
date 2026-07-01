@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Heritage Tours</title>
+    <link rel="stylesheet" href="otzivi.css">
+    <script src="scrirt.js"></script>
+</head>
+<body>
+    <header>
+        <img src="логитип.png" class="logo">
+        <nav>
+            <ul>
+                <li><a href="glavnaya.html">Главная</a></li>
+                <li><a href="about.html">Экскурсоводы</a></li>
+                <li><a href="excursions.html">Экскурсии</a></li>
+                <li><a href="otzivi.html">Отзывы</a></li>
+            </ul>
+        </nav>
+    </header>
+   
+    
+ 
+
+ 
+</script>
+<footer>
+    <p>
+        <a href="#" onclick="openMap()">г. Оренбург, переулок Свободина, 4</a> | 
+        <a href="cityheritagetours@gmail.com">cityheritagetours@gmail.com</a> | 
+        <a href="tel: +7 (495) 765-43-21">Контакты:  +7 (495) 765-43-21</a>
+    </p>
+    <div class="social-media">
+        &copy; 2024 City Heritage Tours
+    </div>
+</footer>
+
+<script>
+function openMap() {
+    window.open('https://maps.app.goo.gl/Ns15ayikNsjKwsjJ9', '_blank');
+}
+</script>
+
+<div class="container"> 
+    <h1>Отзывы о мастер-классе</h1> 
+    <div id="reviews-container"> </div> 
+    <div class="add-review"> 
+        <h3>Добавить отзыв</h3> 
+        <form id="review-form" class="review-form"> 
+            <label for="user-name">Имя:</label> 
+            <input type="text" id="user-name" name="user-name" required> 
+            
+            <label for="rating">Рейтинг:</label> 
+            <select id="rating" name="rating" required> 
+                <option value="1">1 звезда</option> 
+                <option value="2">2 звезды</option> 
+                <option value="3">3 звезды</option> 
+                <option value="4">4 звезды</option> 
+                <option value="5">5 звезд</option> 
+            </select> 
+            
+            <label for="review-text">Отзыв:</label> 
+            <textarea id="review-text" name="review-text" rows="5" required></textarea> 
+            
+            <button type="submit">Отправить</button> 
+        </form> 
+    </div> 
+</div>
+
+
+
+<script>
+    const reviewsContainer = document.getElementById('reviews-container');
+    const reviewForm = document.getElementById('review-form');
+
+
+
+    const reviews = [
+        { userName: 'Анна', rating: 5, text: 'Экскурсия была потрясающей! Гид очень увлеченно рассказывал о местных достопримечательностях. Рекомендую всем!' },
+        { userName: 'Сергей', rating: 5, text: 'Понравилось, что экскурсия была как для взрослых, так и для детей. Мы получили много новых знаний и отлично провели время!' }
+    ];
+
+  
+    function addReview(review) {
+        const reviewCard = document.createElement('div');
+        reviewCard.classList.add('review-card');
+
+        const userInfo = document.createElement('div');
+        userInfo.classList.add('user-info');
+        const userName = document.createElement('span');
+        userName.classList.add('user-name');
+        userName.textContent = review.userName;
+        userInfo.appendChild(userName);
+
+        const rating = document.createElement('div');
+        rating.classList.add('rating');
+        for (let i = 0; i < review.rating; i++) {
+            const star = document.createElement('span');
+            star.classList.add('star');
+            star.textContent = '★';
+            rating.appendChild(star);
+        }
+        userInfo.appendChild(rating);
+
+        reviewCard.appendChild(userInfo);
+
+        const reviewText = document.createElement('p');
+        reviewText.classList.add('review-text');
+        reviewText.textContent = review.text;
+        reviewCard.appendChild(reviewText);
+
+        reviewsContainer.appendChild(reviewCard);
+    }
+
+    reviews.forEach(addReview);
+
+
+    reviewForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const userName = reviewForm.elements['user-name'].value;
+        const rating = reviewForm.elements['rating'].value;
+        const reviewText = reviewForm.elements['review-text'].value;
+
+        const newReview = {
+            userName: userName,
+            rating: rating,
+            text: reviewText
+        };
+
+        addReview(newReview);
+
+     
+        reviewForm.reset();
+    });
+</script>
+
+</body>
+</html>

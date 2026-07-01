@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Heritage Tours</title>
+    <link rel="stylesheet" href="about.css">
+    <script src="scrirt.js"></script>
+    <link href="https://fonts.googleapis.com/css?family=Jockey+One" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <img src="логитип.png" class="logo">
+        <nav>
+            <ul>
+                <li><a href="glavnaya.html">Главная</a></li>
+                <li><a href="about.html">Экскурсоводы</a></li>
+                <li><a href="excursions.html">Экскурсии</a></li>
+                <li><a href="otzivi.html">Отзывы</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="slider-container">
+        <div class="slide">
+            <img id="slider-image" src="экскурс1.png" alt="Слайд">
+            <div class="description">
+                <h2 id="main-title">Заголовок</h2>
+                <h3 id="sub-title-1">Подзаголовок 1</h3>
+                <h3 id="sub-title-2">Подзаголовок 2</h3>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="prevBtn">&lt;</button>
+            <button id="nextBtn">&gt;</button>
+
+        </div>
+    </div>
+
+ 
+ <script>
+ const slides = [
+    {
+        src: 'экскурс1.png',
+        mainTitle: 'Анна Ковалёва',
+        subTitle1: 'Опыт работы 5 лет',
+        subTitle2: 'Анна — опытный экскурсовод с тысячами проведенных экскурсий. Она обладает глубокими знаниями истории и культуры города, и умеет превращать каждую остановку в увлекательную историю. Её внимание к деталям делают экскурсии незабываемыми.'
+    },
+    {
+        src: 'экскурс2.png',
+        mainTitle: 'Игорь Смирнов',
+        subTitle1: 'Опыт работы 3 года',
+        subTitle2: 'Игорь — эксцентричный экскурсовод с чувством юмора и богатым жизненным опытом. Он привносит свои уникальные взгляды на историю и культуру, делая каждую экскурсию яркой и запоминающейся. Его подход создает дружелюбную атмосферу и вовлекает участников в активное обсуждение.'
+    },
+    {
+        src: 'экскурс3.png',
+        mainTitle: 'Екатерина Соловьёва',
+        subTitle1: 'Опыт работы 2 года',
+        subTitle2: 'Екатерина — страстный любитель искусства и архитектуры. Её экскурсии наполнены интересными фактами о культурных памятниках и художниках, которые оставили след в истории города. Она талантливо объединяет факты с личными историями, что привлекает внимание посетителей.'
+    },
+    {
+        src: 'экскурс4.png',
+        mainTitle: 'Мария Петрова',
+        subTitle1: 'Опыт работы 2 года',
+        subTitle2: 'Мария — сертифицированный экскурсовод, специализирующийся на гастрономических турах. Она не только знакомит гостей с местными деликатесами, но и делится секретами кулинарной культуры региона. Мария всегда готова порекомендовать лучшие рестораны и кафе.'
+    }
+];
+
+let currentIndex = 0;
+
+const imageElement = document.getElementById('slider-image');
+const mainTitle = document.getElementById('main-title');
+const subTitle1 = document.getElementById('sub-title-1');
+const subTitle2 = document.getElementById('sub-title-2');
+
+function updateSlide() {
+    const currentSlide = slides[currentIndex];
+    imageElement.src = currentSlide.src;
+    mainTitle.textContent = currentSlide.mainTitle;
+    subTitle1.textContent = currentSlide.subTitle1;
+    subTitle2.textContent = currentSlide.subTitle2;
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+    currentIndex = (currentIndex > 0) ? currentIndex - 1 : slides.length - 1;
+    updateSlide();
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+    currentIndex = (currentIndex < slides.length - 1) ? currentIndex + 1 : 0;
+    updateSlide();
+});
+
+// Инициализация первого слайда
+updateSlide();
+
+ </script>
+    <footer>
+        <p>
+            <a href="#" onclick="openMap()">г. Оренбург, переулок Свободина, 4</a> | 
+            <a href="cityheritagetours@gmail.com">cityheritagetours@gmail.com</a> | 
+            <a href="tel: +7 (495) 765-43-21">Контакты:  +7 (495) 765-43-21</a>
+        </p>
+        <div class="social-media">
+            &copy; 2024 City Heritage Tours
+        </div>
+    </footer>
+    
+    <script>
+    function openMap() {
+        window.open('https://maps.app.goo.gl/Ns15ayikNsjKwsjJ9', '_blank');
+    }
+    </script>
+    
+  
+
+
+</body>
+</html>
